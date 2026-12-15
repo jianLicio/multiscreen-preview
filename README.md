@@ -46,6 +46,18 @@ dart run multiscreen_preview:setup
 
 Connect to the internet for installation and the first session. The preview checks a signed authorization on GitHub at startup and once a day during use. You can work offline until the current authorization expires, up to 30 days from issuance. Reconnect to renew. If the publisher ends access, connected installations stop at the next successful check and offline installations stop at expiry.
 
+## Remove from a project
+
+From the Flutter app root, stop the preview and run `dart run multiscreen_preview:remove --dry-run` to review the changes. To apply them, run
+
+```sh
+dart run multiscreen_preview:remove
+```
+
+The command lists the files and asks for confirmation. Press Enter to cancel. It removes the generated files, local panel settings, preview launch profiles, dedicated tasks, setup commands and package entries in `pubspec.yaml` and `pubspec_overrides.yaml`. It then refreshes `pubspec.lock` with `flutter pub get --offline`. Unrelated settings and the shared VS Code extension and runtime stay in place.
+
+If the app still imports the package or generated files have been customized, the command lists the conflicts and stops before editing. It detects the editor or system language and defaults to English. Use `--locale=en`, `--locale=pt`, `--locale=es` or `--locale=zh` to choose the language.
+
 ## Português
 
 **O Multiscreen Preview é gratuito por enquanto.** Rode seu app Flutter em um celular Android e acompanhe a mesma sessão no navegador em tamanhos de telefone, tablet, dobrável e janela.
@@ -58,14 +70,32 @@ O painel roda localmente. A instalação e a primeira sessão exigem internet. O
 
 Para atualizar a versão fixada no `pubspec.lock`, execute `flutter pub upgrade multiscreen_preview` e repita o setup.
 
+### Remover do projeto
+
+Encerre a prévia e rode `dart run multiscreen_preview:remove --dry-run` na raiz do app para conferir a lista. Para remover, execute `dart run multiscreen_preview:remove` e confirme. Enter cancela. Use `--locale=pt` se quiser escolher português.
+
+O comando remove arquivos gerados, preferências locais do painel, configurações de execução, tarefas e comandos de preparação da prévia. Também retira o pacote do `pubspec.yaml` e do `pubspec_overrides.yaml` e atualiza o `pubspec.lock` com `flutter pub get --offline`. Se houver integrações manuais pendentes, ele lista os arquivos e para antes de editar. A extensão do VS Code e o motor continuam disponíveis para outros projetos.
+
 ## Español
 
 **Multiscreen Preview es gratuito por ahora.** En Windows x64, instala Flutter 3.47 o posterior con Dart 3.13+, Android SDK, Git y VS Code. Agrega la dependencia de la [instalación](#installation) a tu `pubspec.yaml`. Desde la raíz de la app, ejecuta `flutter pub get` y `dart run multiscreen_preview:setup`. Vuelve a cargar VS Code, conecta un teléfono Android físico, autoriza la depuración USB, selecciona la vista previa y pulsa **F5**.
 
 La sesión se ejecuta en tu equipo. La instalación y el primer uso requieren conexión. Se comprueba la autorización firmada al iniciar y una vez al día durante el uso. Puedes trabajar sin conexión hasta su vencimiento, como máximo 30 días desde la emisión. Si se retira el servicio, el acceso termina en la siguiente comprobación correcta o al vencer la autorización sin conexión.
 
+### Eliminar del proyecto
+
+Cierra la vista previa y ejecuta `dart run multiscreen_preview:remove --dry-run` en la raíz de la app para revisar los archivos. Ejecuta `dart run multiscreen_preview:remove` y confirma para eliminar la integración. Pulsa Intro para cancelar. Puedes elegir el idioma con `--locale=es`.
+
+El comando elimina los archivos generados, las preferencias locales del panel, las configuraciones de inicio, las tareas y los comandos de preparación de la vista previa. Quita el paquete de `pubspec.yaml` y `pubspec_overrides.yaml` y actualiza `pubspec.lock` con `flutter pub get --offline`. Si encuentra integraciones manuales pendientes, muestra los archivos y se detiene antes de editar. La extensión de VS Code y el motor siguen disponibles para otros proyectos.
+
 ## 简体中文
 
 **Multiscreen Preview 目前免费使用。** 请在 Windows x64 上安装 Flutter 3.47 或更高版本、Dart 3.13 或更高版本、Android SDK、Git 和 VS Code。按[安装说明](#installation)将依赖项添加到 `pubspec.yaml`，然后在应用根目录依次运行 `flutter pub get` 和 `dart run multiscreen_preview:setup`。重新加载 VS Code，连接 Android 真机并授权 USB 调试，选择预览配置后按 **F5**。
 
 预览在本机运行。安装和首次使用需要联网。启动时和使用期间每天都会检查签名授权。离线使用期限为授权签发后最多 30 天。如果发布者停止提供服务，联网用户将在下次成功检查时停止使用，离线用户将在授权到期时停止使用。
+
+### 从项目中移除
+
+关闭预览后，在应用根目录运行 `dart run multiscreen_preview:remove --dry-run` 查看文件列表。运行 `dart run multiscreen_preview:remove` 并确认即可移除。直接按回车键可取消。可用 `--locale=zh` 指定简体中文。
+
+命令会移除生成的文件、面板的本地设置、预览启动配置、任务和安装命令，清理 `pubspec.yaml` 和 `pubspec_overrides.yaml`，然后用 `flutter pub get --offline` 更新 `pubspec.lock`。如有尚未处理的自定义集成，命令会列出相关文件并停止，不会修改项目。其他项目仍可使用共享的 VS Code 扩展和运行环境。

@@ -37,7 +37,7 @@ Future<Uint8List> _download(String version) async {
   }
 }
 
-Future<Directory> _install(String? archivePath) async {
+Future<Directory> installRuntime(String? archivePath) async {
   if (Abi.current() != Abi.windowsX64) {
     throw UnsupportedError('This release requires Windows x64.');
   }
@@ -106,7 +106,9 @@ Future<void> main(List<String> args) async {
     final archive = args
         .where((arg) => arg.startsWith('--archive='))
         .firstOrNull;
-    final runtime = await _install(archive?.substring('--archive='.length));
+    final runtime = await installRuntime(
+      archive?.substring('--archive='.length),
+    );
     final process = await Process.start('${runtime.path}/configure.exe', [
       if (args.contains('--no-vscode')) '--no-vscode',
     ], mode: ProcessStartMode.inheritStdio);
